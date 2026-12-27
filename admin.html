@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>המגיעים לברית</title><meta name="robots" content="noindex"><meta name="theme-color" content="#22387a"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="הברית">
+<link rel="manifest" href="/admin/app.webmanifest"><link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bellefair&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2f63;--sap:#22387a;--gold:linear-gradient(170deg,#fdf0c4,#e7c57a 50%,#c99a45);--t:Bellefair,"Frank Ruhl Libre","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fbfbfe;color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif}
+h1,h2,p{margin:0}h2,.t{font:400 32px/1.05 var(--t)}
+.in{max-width:760px;margin:auto;padding-inline:20px}
+button,.b{font:700 17px Assistant,Arial,sans-serif;min-height:48px;padding:8px 20px;border-radius:24px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+.gold{background:var(--gold);border-color:#c4923a;color:#14265a}
+input,select{width:100%;min-height:50px;font:17px Assistant,Arial,sans-serif;padding:10px 14px;border:1.5px solid #a9bcdf;border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 6px}:focus-visible{outline:3px solid #c4923a;outline-offset:2px}
+header{background:var(--sap);background-image:radial-gradient(90% 90% at 80% 0,#4f76cc,#22387a00);color:#fff;padding:max(26px,env(safe-area-inset-top)) 0 26px}
+header h1{font:600 20px Assistant,Arial}#sum{font:400 clamp(120px,34vw,180px)/.86 var(--t);margin:8px 0 12px}#sub{font-weight:700;font-size:19px}
+#live{font-size:15px;margin-top:4px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.note{background:#e8effa;border-radius:14px;padding:16px 18px;margin:18px 0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;margin:16px 0 6px}
+ul{list-style:none;margin:0;padding:0 0 60px}
+li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #d3deef}
+li>b{font:400 46px/1 var(--t);text-align:center}li.no>b{font-size:26px}li strong{font-size:19px}li p{overflow-wrap:anywhere}li small{font-size:14px;display:block}
+li.new{animation:n 3s}@keyframes n{0%,60%{background:#fbeabb}}
+dialog{width:min(94vw,440px);border:0;border-radius:20px;padding:24px;color:var(--ink);background:#fbfbfe}dialog::backdrop{background:#0b1f4dc0}
+.end{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div class="in"><h1>מגיעים לברית</h1><p id="sum">–</p><p id="sub"></p><p id="live" role="status"></p></div></header>
+<main class="in">
+<section class="note" id="gate" hidden><h2 id="gt"></h2><p id="gp"></p><div class="end"><button class="gold" id="claim">הפעלת האפליקציה</button></div></section>
+<section class="note" id="mine" hidden><h2>הקישור הפרטי שלך</h2><p>שמור אותו. רק דרכו נכנסים לרשימה מטלפון אחר. אל תשלח אותו לאורחים.</p><input id="priv" dir="ltr" readonly aria-label="הקישור הפרטי"><div class="end"><button id="cpriv">העתקת הקישור</button><button id="cx">שמרתי</button></div></section>
+<div id="app" hidden>
+<div class="act"><a class="b gold" id="share" target="_blank" rel="noopener">שליחת ההזמנה בוואטסאפ</a><button id="link">העתקת הקישור לאורחים</button><button id="push" hidden>הפעלת התראות</button><button id="add">הוספה ידנית</button><button id="csv">הורדה לאקסל</button></div>
+<p class="note" id="tip" hidden></p>
+<h2>התשובות</h2><div class="bar"><input id="q" type="search" placeholder="חיפוש שם" aria-label="חיפוש"><select id="flt" aria-label="סינון"><option value="">כולם</option><option value="1">מגיעים</option><option value="0">לא מגיעים</option></select></div>
+<p id="empty" class="note" hidden></p><ul id="list"></ul></div></main>
+<dialog id="dlg"><h2 id="dt"></h2><label for="n">שם</label><input id="n" maxlength="60"><label for="y">תשובה</label><select id="y"><option value="1">מגיעים</option><option value="0">לא מגיעים</option></select><label for="c">מבוגרים</label><input id="c" type="number" inputmode="numeric" min="0" max="20"><label for="k">ילדים</label><input id="k" type="number" inputmode="numeric" min="0" max="20"><label for="o">הערה</label><input id="o" maxlength="300"><p id="de" role="alert"></p><div class="end"><button class="gold" id="save">שמירה</button><button id="cancel">ביטול</button><button id="del">מחיקה</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),J=async(u,b)=>{const r=await fetch(u,b===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||''),{s:r.status});return j};
+let R=[],seen=null,ed=null,sure=false,sig='';const inv=location.origin+'/';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const when=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const draw=fresh=>{const y=R.filter(r=>r.yes),p=y.reduce((a,r)=>a+r.count,0);$('sum').textContent=p;const kd=y.reduce((a,r)=>a+(r.kids||0),0);$('sub').textContent=(p-kd)+' מבוגרים, '+kd+' ילדים. '+y.length+' אישרו, '+(R.length-y.length)+' לא יגיעו';
+const q=$('q').value.trim(),f=$('flt').value,L=R.filter(r=>(!q||r.name.includes(q))&&(f===''||+f===+r.yes));$('list').replaceChildren(...L.map(r=>{const li=el('li',null,(r.yes?'':'no')+(fresh?.has(r.id)?' new':'')),d=el('div');li.append(el('b',r.yes?r.count:'לא'));d.append(el('strong',r.name));if(r.yes)d.append(el('p',(r.count-(r.kids||0))+' מבוגרים, '+(r.kids||0)+' ילדים'));if(r.note)d.append(el('p',r.note));d.append(el('small',when(r.at)));const b=el('button','עריכה');b.onclick=()=>open_(r);li.append(d,b);return li}));
+$('empty').hidden=L.length>0;$('empty').textContent=R.length?'לא נמצאו תשובות שמתאימות לחיפוש.':'עוד אין תשובות. שלח את ההזמנה, וכל אישור יופיע כאן לבד.'};
+const load=async()=>{try{const j=await J('/api/admin/list');$('app').hidden=false;$('gate').hidden=true;const s=JSON.stringify(j.rows);if(s!==sig){sig=s;R=j.rows;const k=r=>r.id+r.at,fresh=seen?new Set(R.filter(r=>!seen.has(k(r))).map(r=>r.id)):null;seen=new Set(R.map(k));draw(fresh)}$('live').textContent='מתעדכן לבד. נבדק ב־'+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});return true}catch(e){if(e.s===401){$('app').hidden=true;$('gate').hidden=false;const o=(await J('/api/state').catch(()=>({claimed:true}))).claimed;$('gt').textContent=o?'הרשימה נעולה':'ברוך הבא לאפליקציה';$('gp').textContent=o?'כדי להיכנס, פתח את הקישור הפרטי ששמרת.':'לחיצה אחת מפעילה אותה ונועלת את הרשימה לטלפון שלך.';$('claim').hidden=o}else $('live').textContent='אין חיבור כרגע. מנסה שוב.';return false}};
+const open_=r=>{ed=r||null;sure=false;$('dt').textContent=r?'עריכת תשובה':'הוספה ידנית';$('n').value=r?.name||'';$('y').value=r&&!r.yes?'0':'1';$('c').value=r?r.count-(r.kids||0):1;$('k').value=r?.kids||0;$('o').value=r?.note||'';$('del').hidden=!r;$('del').textContent='מחיקה';$('de').textContent='';$('dlg').showModal()};
+$('add').onclick=()=>open_();$('cancel').onclick=()=>$('dlg').close();$('q').oninput=$('flt').onchange=()=>draw();
+$('save').onclick=async()=>{const name=$('n').value.trim();if(name.length<2){$('de').textContent='צריך למלא שם.';return}try{await J('/api/admin/save',{id:ed?.id,name,yes:$('y').value==='1',adults:+$('c').value||0,kids:+$('k').value||0,note:$('o').value.trim()});$('dlg').close();load()}catch{$('de').textContent='לא נשמר. נסה שוב.'}};
+$('del').onclick=async()=>{if(!sure){sure=true;$('del').textContent='למחוק לצמיתות?';return}try{await J('/api/admin/delete',{id:ed.id});$('dlg').close();load()}catch{$('de').textContent='לא נמחק. נסה שוב.'}};
+const copy=async(t,b)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='הועתק'}catch{b.textContent='ההעתקה נכשלה'}setTimeout(()=>b.textContent=o,2000)};
+$('link').onclick=e=>copy(inv,e.target);$('cpriv').onclick=e=>copy($('priv').value,e.target);$('cx').onclick=()=>$('mine').hidden=true;
+$('share').href='https://wa.me/?text='+encodeURIComponent({{msg}}+'\n'+inv);
+$('csv').onclick=()=>{const c=s=>'"'+String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"',a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[['שם','מגיעים','מבוגרים','ילדים','סך הכול','הערה','זמן'],...R.map(r=>[r.name,r.yes?'כן':'לא',r.count-(r.kids||0),r.kids||0,r.count,r.note,when(r.at)])].map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv'}));a.download='brit.csv';a.click()};
+$('claim').onclick=async()=>{try{const j=await J('/api/claim',{});$('priv').value=location.origin+'/admin#'+j.key;$('mine').hidden=false;load()}catch{load()}};
+const pushUI=async()=>{const ios=/iPhone|iPad/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode:standalone)').matches;if(ios&&!app){$('tip').hidden=false;$('tip').textContent='כדי לקבל התראה על כל אישור: לחץ על שיתוף בספארי, "הוספה למסך הבית", ופתח את האפליקציה משם.'}if(!('serviceWorker'in navigator)||!('PushManager'in self))return;const g=await navigator.serviceWorker.register('/admin/sw.js',{scope:'/admin'});await navigator.serviceWorker.ready.catch(()=>{});const s=await g.pushManager.getSubscription();$('push').hidden=!!s&&Notification.permission==='granted';
+$('push').onclick=async()=>{try{if(await Notification.requestPermission()!=='granted')throw 0;const k=(await J('/api/admin/vapid')).key,b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));const s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b});await J('/api/admin/push',{endpoint:s.endpoint});$('push').hidden=true;$('tip').hidden=false;$('tip').textContent='ההתראות פועלות בטלפון הזה.'}catch{$('tip').hidden=false;$('tip').textContent='ההתראות לא הופעלו. בדוק בהגדרות הטלפון שמותר לאפליקציה לשלוח התראות.'}}};
+(async()=>{const k=location.hash.slice(1);if(/^[\w-]{40,50}$/.test(k)){try{await J('/api/login',{key:k});history.replaceState(null,'','/admin')}catch{}}if(await load())pushUI().catch(()=>{});else{const t=setInterval(()=>{if(!$('app').hidden){clearInterval(t);pushUI().catch(()=>{})}},1000)}setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})})();
+}
+</script></body></html>
