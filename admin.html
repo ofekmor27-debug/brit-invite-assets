@@ -1,42 +1,60 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>המגיעים לברית</title><meta name="robots" content="noindex"><meta name="theme-color" content="#22387a"><meta name="referrer" content="no-referrer">
+<title>אישורי ההגעה לברית</title><meta name="robots" content="noindex"><meta name="theme-color" content="#cfe0f3"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="הברית">
 <link rel="manifest" href="/admin/app.webmanifest"><link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bellefair&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1d2f63;--sap:#22387a;--gold:linear-gradient(170deg,#fdf0c4,#e7c57a 50%,#c99a45);--t:Bellefair,"Frank Ruhl Libre","Times New Roman",serif}
+:root{color-scheme:light;--ink:#1d2f63;--gold:linear-gradient(170deg,#fdf0c4,#e7c57a 50%,#c99a45);--t:Bellefair,"Frank Ruhl Libre","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#fbfbfe;color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif}
-h1,h2,p{margin:0}h2,.t{font:400 32px/1.05 var(--t)}
-.in{max-width:760px;margin:auto;padding-inline:20px}
-button,.b{font:700 17px Assistant,Arial,sans-serif;min-height:48px;padding:8px 20px;border-radius:24px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
-.gold{background:var(--gold);border-color:#c4923a;color:#14265a}
-input,select{width:100%;min-height:50px;font:17px Assistant,Arial,sans-serif;padding:10px 14px;border:1.5px solid #a9bcdf;border-radius:12px;background:#fff;color:var(--ink)}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#eef4fb;color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif}
+h1,h2,p{margin:0}h2,.t{font:400 30px/1.05 var(--t)}
+.in{max-width:640px;margin:auto;padding-inline:16px}
+.g{background:linear-gradient(100deg,#643e06,#a87416 20%,#e6c066 36%,#8f5f10 52%,#d4a23a 70%,#643e06);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#8a5d0c;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+button,.b{font:700 16px Assistant,Arial,sans-serif;min-height:48px;padding:8px 18px;border-radius:24px;border:1.5px solid #b9cdea;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-grid;place-items:center;transition:transform .12s}
+button:active,.b:active{transform:scale(.96)}
+.gold{background:var(--gold);border-color:#d9b566;color:#1b2a59;box-shadow:0 6px 16px #8a611833}
+input,select{width:100%;min-height:50px;font:17px Assistant,Arial,sans-serif;padding:10px 14px;border:1.5px solid #c5d8f2;border-radius:14px;background:#fff;color:var(--ink)}
 label{display:block;font-weight:700;margin:14px 0 6px}:focus-visible{outline:3px solid #c4923a;outline-offset:2px}
-header{background:var(--sap);background-image:radial-gradient(90% 90% at 80% 0,#4f76cc,#22387a00);color:#fff;padding:max(26px,env(safe-area-inset-top)) 0 26px}
-header h1{font:600 20px Assistant,Arial}#sum{font:400 clamp(120px,34vw,180px)/.86 var(--t);margin:8px 0 12px}#sub{font-weight:700;font-size:19px}
-#live{font-size:15px;margin-top:4px}
-.act{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.note{background:#e8effa;border-radius:14px;padding:16px 18px;margin:18px 0}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;margin:16px 0 6px}
-ul{list-style:none;margin:0;padding:0 0 60px}
-li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #d3deef}
-li>b{font:400 46px/1 var(--t);text-align:center}li.no>b{font-size:26px}li strong{font-size:19px}li p{overflow-wrap:anywhere}li small{font-size:14px;display:block}
-li.new{animation:n 3s}@keyframes n{0%,60%{background:#fbeabb}}
-dialog{width:min(94vw,440px);border:0;border-radius:20px;padding:24px;color:var(--ink);background:#fbfbfe}dialog::backdrop{background:#0b1f4dc0}
+header{position:relative;background:#cfe0f3 url(/clouds.webp) center 30%/cover;padding:max(22px,env(safe-area-inset-top)) 0 54px;text-align:center}
+header::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(#eef4fb00,#eef4fb)}
+header img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px #d9b25c,0 8px 20px #3b2a0a44;object-fit:cover}
+header h1{font:400 34px/1.1 var(--t);margin-top:8px;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 10px #fff)}
+#gate,#mine{position:relative;z-index:1}#gate,#mine{margin-top:-36px}#mine:not([hidden])~#app .hero{margin-top:16px}
+.hero{position:relative;z-index:1;margin:-40px auto 0;background:#fff;border-radius:28px;border:1.5px solid #ecd9a8;box-shadow:0 16px 40px #1d2f6322;padding:18px 16px 16px;text-align:center}
+#sum{font:400 clamp(96px,28vw,132px)/.9 var(--t)}
+.hero>span{display:block;font-weight:700;font-size:19px;margin-bottom:14px}
+#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tiles div{background:#f3f7fd;border-radius:16px;padding:10px 2px 8px}#tiles b{display:block;font:400 30px/1 var(--t)}#tiles span{font-size:14px;font-weight:600}
+#live{font-size:14px;margin-top:10px;color:#4b5f8f}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.act .gold{grid-column:1/-1;min-height:56px;font-size:18px}
+.note{background:#fff;border:1.5px solid #dbe6f5;border-radius:18px;padding:16px 18px;margin:16px 0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;margin:12px 0 12px}
+main h2{margin-top:26px}
+ul{list-style:none;margin:0;padding:0 0 70px;display:grid;gap:10px}
+li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;background:#fff;border-radius:20px;box-shadow:0 4px 14px #1d2f6312;border:1.5px solid #fff}
+li>i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1b2a59;font:400 26px/1 var(--t);font-style:normal}
+li.no>i{background:#e4ebf5;color:#6b7da6}
+li strong{font-size:19px;display:block;line-height:1.25}li p{overflow-wrap:anywhere;font-size:15px}li p.q{background:#f3f7fd;border-radius:12px;padding:6px 10px;margin-top:6px}li small{font-size:13px;display:block;color:#5b6d98;margin-top:2px}
+li .r{display:grid;justify-items:center;gap:4px}li .r b{font:400 40px/1 var(--t)}li.no .r b{font:700 15px/1.2 Assistant,Arial;color:#6b7da6}
+li .r button{min-height:36px;padding:2px 14px;font-size:14px}
+li.new{animation:n 3s}@keyframes n{0%,60%{border-color:#d9b25c;box-shadow:0 0 0 4px #f6df9b88}}
+dialog{width:min(94vw,440px);border:0;border-radius:24px;padding:24px;color:var(--ink);background:#fff}dialog::backdrop{background:#0b1f4dc0}
 .end{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="in"><h1>מגיעים לברית</h1><p id="sum">–</p><p id="sub"></p><p id="live" role="status"></p></div></header>
+<header><div class="in"><img src="/ted.webp" alt=""><h1 class="g">אישורי ההגעה לברית</h1></div></header>
 <main class="in">
 <section class="note" id="gate" hidden><h2 id="gt"></h2><p id="gp"></p><div class="end"><button class="gold" id="claim">הפעלת האפליקציה</button></div></section>
 <section class="note" id="mine" hidden><h2>הקישור הפרטי שלך</h2><p>שמור אותו. רק דרכו נכנסים לרשימה מטלפון אחר. אל תשלח אותו לאורחים.</p><input id="priv" dir="ltr" readonly aria-label="הקישור הפרטי"><div class="end"><button id="cpriv">העתקת הקישור</button><button id="cx">שמרתי</button></div></section>
 <div id="app" hidden>
+<section class="hero"><p id="sum" class="g">–</p><span>מגיעים לברית</span><div id="tiles"></div><p id="live" role="status"></p></section>
 <div class="act"><a class="b gold" id="share" target="_blank" rel="noopener">שליחת ההזמנה בוואטסאפ</a><button id="link">העתקת הקישור לאורחים</button><button id="push" hidden>הפעלת התראות</button><button id="add">הוספה ידנית</button><button id="csv">הורדה לאקסל</button></div>
 <p class="note" id="tip" hidden></p>
-<h2>התשובות</h2><div class="bar"><input id="q" type="search" placeholder="חיפוש שם" aria-label="חיפוש"><select id="flt" aria-label="סינון"><option value="">כולם</option><option value="1">מגיעים</option><option value="0">לא מגיעים</option></select></div>
+<h2>אישורי הגעה</h2><div class="bar"><input id="q" type="search" placeholder="חיפוש שם" aria-label="חיפוש"><select id="flt" aria-label="סינון"><option value="">כולם</option><option value="1">מגיעים</option><option value="0">לא מגיעים</option></select></div>
 <p id="empty" class="note" hidden></p><ul id="list"></ul></div></main>
 <dialog id="dlg"><h2 id="dt"></h2><label for="n">שם</label><input id="n" maxlength="60"><label for="y">תשובה</label><select id="y"><option value="1">מגיעים</option><option value="0">לא מגיעים</option></select><label for="c">מבוגרים</label><input id="c" type="number" inputmode="numeric" min="0" max="20"><label for="k">ילדים</label><input id="k" type="number" inputmode="numeric" min="0" max="20"><label for="o">הערה</label><input id="o" maxlength="300"><p id="de" role="alert"></p><div class="end"><button class="gold" id="save">שמירה</button><button id="cancel">ביטול</button><button id="del">מחיקה</button></div></dialog>
 <script>
@@ -45,11 +63,11 @@ const $=i=>document.getElementById(i),J=async(u,b)=>{const r=await fetch(u,b===u
 let R=[],seen=null,ed=null,sure=false,sig='';const inv=location.origin+'/';
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const when=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
-const draw=fresh=>{const y=R.filter(r=>r.yes),p=y.reduce((a,r)=>a+r.count,0);$('sum').textContent=p;const kd=y.reduce((a,r)=>a+(r.kids||0),0);$('sub').textContent=(p-kd)+' מבוגרים, '+kd+' ילדים. '+y.length+' אישרו, '+(R.length-y.length)+' לא יגיעו';
-const q=$('q').value.trim(),f=$('flt').value,L=R.filter(r=>(!q||r.name.includes(q))&&(f===''||+f===+r.yes));$('list').replaceChildren(...L.map(r=>{const li=el('li',null,(r.yes?'':'no')+(fresh?.has(r.id)?' new':'')),d=el('div');li.append(el('b',r.yes?r.count:'לא'));d.append(el('strong',r.name));if(r.yes)d.append(el('p',(r.count-(r.kids||0))+' מבוגרים, '+(r.kids||0)+' ילדים'));if(r.note)d.append(el('p',r.note));d.append(el('small',when(r.at)));const b=el('button','עריכה');b.onclick=()=>open_(r);li.append(d,b);return li}));
-$('empty').hidden=L.length>0;$('empty').textContent=R.length?'לא נמצאו תשובות שמתאימות לחיפוש.':'עוד אין תשובות. שלח את ההזמנה, וכל אישור יופיע כאן לבד.'};
+const draw=fresh=>{const y=R.filter(r=>r.yes),p=y.reduce((a,r)=>a+r.count,0);$('sum').textContent=p;const kd=y.reduce((a,r)=>a+(r.kids||0),0);$('tiles').replaceChildren(...[[p-kd,'מבוגרים'],[kd,'ילדים'],[y.length,'אישרו'],[R.length-y.length,'לא יגיעו']].map(([n,l])=>{const d=el('div');d.append(el('b',n),el('span',l));return d}));
+const q=$('q').value.trim(),f=$('flt').value,L=R.filter(r=>(!q||r.name.includes(q))&&(f===''||+f===+r.yes));$('list').replaceChildren(...L.map(r=>{const li=el('li',null,(r.yes?'':'no')+(fresh?.has(r.id)?' new':'')),d=el('div'),rt=el('div',null,'r');li.append(el('i',(r.name.trim()[0]||'?')));rt.append(el('b',r.yes?r.count:'לא יגיעו'));d.append(el('strong',r.name));if(r.yes)d.append(el('p',(r.count-(r.kids||0))+' מבוגרים, '+(r.kids||0)+' ילדים'));if(r.note)d.append(el('p',r.note,'q'));d.append(el('small',when(r.at)));const b=el('button','עריכה');b.onclick=()=>open_(r);rt.append(b);li.append(d,rt);return li}));
+$('empty').hidden=L.length>0;$('empty').textContent=R.length?'לא נמצאו אישורים שמתאימים לחיפוש.':'עוד אין אישורים. שלח את ההזמנה, וכל אישור יופיע כאן לבד.'};
 const load=async()=>{try{const j=await J('/api/admin/list');$('app').hidden=false;$('gate').hidden=true;const s=JSON.stringify(j.rows);if(s!==sig){sig=s;R=j.rows;const k=r=>r.id+r.at,fresh=seen?new Set(R.filter(r=>!seen.has(k(r))).map(r=>r.id)):null;seen=new Set(R.map(k));draw(fresh)}$('live').textContent='מתעדכן לבד. נבדק ב־'+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});return true}catch(e){if(e.s===401){$('app').hidden=true;$('gate').hidden=false;const o=(await J('/api/state').catch(()=>({claimed:true}))).claimed;$('gt').textContent=o?'הרשימה נעולה':'ברוך הבא לאפליקציה';$('gp').textContent=o?'כדי להיכנס, פתח את הקישור הפרטי ששמרת.':'לחיצה אחת מפעילה אותה ונועלת את הרשימה לטלפון שלך.';$('claim').hidden=o}else $('live').textContent='אין חיבור כרגע. מנסה שוב.';return false}};
-const open_=r=>{ed=r||null;sure=false;$('dt').textContent=r?'עריכת תשובה':'הוספה ידנית';$('n').value=r?.name||'';$('y').value=r&&!r.yes?'0':'1';$('c').value=r?r.count-(r.kids||0):1;$('k').value=r?.kids||0;$('o').value=r?.note||'';$('del').hidden=!r;$('del').textContent='מחיקה';$('de').textContent='';$('dlg').showModal()};
+const open_=r=>{ed=r||null;sure=false;$('dt').textContent=r?'עריכת אישור':'הוספה ידנית';$('n').value=r?.name||'';$('y').value=r&&!r.yes?'0':'1';$('c').value=r?r.count-(r.kids||0):1;$('k').value=r?.kids||0;$('o').value=r?.note||'';$('del').hidden=!r;$('del').textContent='מחיקה';$('de').textContent='';$('dlg').showModal()};
 $('add').onclick=()=>open_();$('cancel').onclick=()=>$('dlg').close();$('q').oninput=$('flt').onchange=()=>draw();
 $('save').onclick=async()=>{const name=$('n').value.trim();if(name.length<2){$('de').textContent='צריך למלא שם.';return}try{await J('/api/admin/save',{id:ed?.id,name,yes:$('y').value==='1',adults:+$('c').value||0,kids:+$('k').value||0,note:$('o').value.trim()});$('dlg').close();load()}catch{$('de').textContent='לא נשמר. נסה שוב.'}};
 $('del').onclick=async()=>{if(!sure){sure=true;$('del').textContent='למחוק לצמיתות?';return}try{await J('/api/admin/delete',{id:ed.id});$('dlg').close();load()}catch{$('de').textContent='לא נמחק. נסה שוב.'}};
