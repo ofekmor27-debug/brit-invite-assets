@@ -107,7 +107,7 @@ a,button,.two span{transition:transform .12s}a:active,button:active,.two input:a
 </style>
 <section class="info rv"><h2 id="cdh">הספירה לאחור</h2>
 <div id="cd"><div><b id="c0">0</b><span>ימים</span></div><div><b id="c1">0</b><span>שעות</span></div><div><b id="c2">0</b><span>דקות</span></div><div><b id="c3">0</b><span>שניות</span></div></div>
-<div class="ln"><a href="{{waze}}" target="_blank" rel="noopener">ניווט בוויז</a><a id="cal" href="/brit.ics">הוספה ליומן</a></div></section>
+<div class="ln"><a href="{{waze}}" target="_blank" rel="noopener">ניווט בוויז</a></div></section>
 <style>
 #rsvp{background:linear-gradient(#fff,#d9e8fa 30%,#c3d9f5);padding:20px 16px 110px}
 .rc{max-width:460px;margin:auto;background:#fff;border-radius:30px;padding:34px 22px 28px;box-shadow:0 18px 50px #1d2f6326;border:1.5px solid #ecd9a8;text-align:start}
@@ -178,6 +178,7 @@ const o=ac.createOscillator(),u=ac.createGain();o.frequency.value=NOTES[i];u.gai
 const bell=(f,when=0,v=.14)=>{if(!ac)return;const t=ac.currentTime+when;for(const[m,g,d]of[[1,1,1.8],[2.76,.3,.9],[5.4,.12,.45]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(out);o.start(t);o.stop(t+d+.05)}};
 const chime=(a,step=.12,v=.16,at=0)=>a.forEach((f,i)=>bell(f,at+i*step,v));
 const PENT=[0,2,4,7,9],blip=n=>{if(!ac)return;const t=ac.currentTime,f=392*Math.pow(2,(PENT[n%5]+12*Math.floor(n/5))/12);for(const[m,v,d,ty]of[[1,.22,.32,'sine'],[2,.05,.12,'triangle']]){const o=ac.createOscillator(),e=ac.createGain();o.type=ty;o.frequency.value=f*m;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(out);o.start(t);o.stop(t+d+.05)}};
+const intro=()=>{if(!ac)return;const t=ac.currentTime,lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2400,t+1.6);lp.connect(out);for(const[f,v]of[[146.83,.07],[220,.06],[293.66,.06],[369.99,.045],[440,.04],[587.33,.03]]){const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=f;o.detune.value=(Math.random()-.5)*10;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+1.3);e.gain.exponentialRampToValueAtTime(.0001,t+4.6);o.connect(e);e.connect(lp);o.start(t);o.stop(t+4.8)}const P=[1174.66,1318.51,1479.98,1760,1975.53,2349.32,2637.02,2959.96];let w=.9;for(let i=0;i<11;i++){bell(P[Math.random()*P.length|0],w,.03+Math.random()*.025);w+=.1+Math.random()*.17}};
 /* נצנוצים על ההזמנה */
 const fx=$('fx'),fg=fx.getContext('2d'),STARS=[[.708,.116],[.88,.075],[.951,.155],[.903,.228],[.836,.279],[.912,.337],[.5,.094],[.79,.16]],dust=[...Array(calm?0:26)].map(()=>({x:Math.random(),y:Math.random()*.8,s:.5+Math.random()*1.2,p:Math.random()*7,v:.2+Math.random()*.5}));
 let FW=0,FH=0;const glint=(g,x,y,r,a)=>{g.globalAlpha=a;g.fillStyle='#fff8dc';g.beginPath();for(let k=0;k<8;k++){const q=k*Math.PI/4,d=k%2?r*.16:r;g.lineTo(x+Math.cos(q)*d,y+Math.sin(q)*d)}g.fill();g.globalAlpha=1};
@@ -204,7 +205,7 @@ cv.addEventListener('pointerdown',e=>{sound();const p=at(e);last=p;if(inZ(p)){le
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons&&!last)last=at(e);const p=at(e);if(last&&inZ(p))for(let i=0;i<N;i++){const s=sx(i,p[1]);if((last[0]-s)*(p[0]-s)<0)pluck(i,Math.min(1,Math.abs(p[0]-last[0])*16))}last=p});
 for(const x of['pointerup','pointercancel','pointerleave'])cv.addEventListener(x,()=>{last=null});
 /* פתיחה */
-const openUp=()=>{if(R.classList.contains('open'))return;sound();R.classList.add('open');chime([587.33,739.99,880,1174.66,1479.98,1760,2349.32],.15,.1,.25);chime([2349.32,1760,2959.96,2349.32],.21,.05,1.5);setTimeout(()=>$('intro').remove(),2200)};$('intro').onclick=openUp;
+const openUp=()=>{if(R.classList.contains('open'))return;sound();R.classList.add('open');intro();setTimeout(()=>$('intro').remove(),2200)};$('intro').onclick=openUp;
 /* גילוי בגלילה */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>ioR.observe(e));
 const io2=new IntersectionObserver(e=>{$('go').hidden=e[0].isIntersecting},{rootMargin:'0px 0px -15% 0px'});io2.observe($('rsvp'));
@@ -229,7 +230,7 @@ if(fresh&&s.yes){party();setTimeout(()=>gliss(true),500);chime([1174.66,1479.98,
 const closeT=()=>{$('thanks').hidden=true;R.classList.remove('ty')};$('back').onclick=()=>{closeT();$('rsvp').scrollIntoView()};
 const edit=()=>{closeT();$('done').hidden=true;$('form').hidden=false;$('rsvp').scrollIntoView();$('guest').focus()};$('again').onclick=$('again2').onclick=edit;$('play').onclick=()=>saved?thanks(saved,false):thanks({name:$('guest').value.trim(),yes:$('yes').checked,adults:S.ad,kids:S.kd},false);
 const fill=s=>{$('guest').value=s.name||'';$('note').value=s.note||'';$(s.yes?'yes':'no').checked=true;if(s.yes){S.ad=s.adults??2;S.kd=s.kids??0}};
-if(PREVIEW)$('cal').hidden=true;if(saved?.id&&!PREVIEW){fill(saved);finish(saved)}show();
+if(saved?.id&&!PREVIEW){fill(saved);finish(saved)}show();
 hot?.ready?.(d=>{if(d&&'g'in d){fill({name:d.g,note:d.o,yes:d.y,adults:d.ad,kids:d.kd});show()}});
 }
 </script></body></html>
