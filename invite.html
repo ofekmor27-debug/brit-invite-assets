@@ -208,6 +208,7 @@ for(const x of['pointerup','pointercancel','pointerleave'])cv.addEventListener(x
 const openUp=()=>{if(R.classList.contains('open'))return;sound();R.classList.add('open');intro();setTimeout(()=>$('intro').remove(),2200)};$('intro').onclick=openUp;
 /* גילוי בגלילה */
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>ioR.observe(e));
+$('go').onclick=e=>{e.preventDefault();$('many').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};
 const io2=new IntersectionObserver(e=>{$('go').hidden=e[0].isIntersecting},{rootMargin:'0px 0px -15% 0px'});io2.observe($('rsvp'));
 /* ספירה לאחור */
 const EV=Date.UTC(2026,11,31,9,30),cdv=[];const cd=()=>{let s=Math.floor((EV-Date.now())/1000);if(s<=0){$('cdh').textContent=s>-14400?'זה קורה עכשיו!':'תודה שחגגתם איתנו';$('cd').hidden=true;return}[s/86400,s%86400/3600,s%3600/60,s%60].forEach((v,i)=>{v=Math.floor(v);if(cdv[i]!==v){cdv[i]=v;const e=$('c'+i);e.textContent=v;if(i<3||!calm){e.classList.remove('tk');e.offsetWidth;e.classList.add('tk')}}});setTimeout(cd,1000-Date.now()%1000)};cd();
